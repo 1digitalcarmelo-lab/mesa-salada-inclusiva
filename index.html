@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kit Mesa Salada Inclusiva Vol. 2 · Digital Carmelo</title>
+  <meta name="description" content="Herramientas interactivas para planificar una mesa salada inclusiva sin gluten para cumpleaños y eventos infantiles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ╔══════════════════════════╗ -->
+  <!-- ║   PANTALLA 0 · WELCOME   ║ -->
+  <!-- ╚══════════════════════════╝ -->
+  <section id="screen-welcome" class="screen active">
+    <div class="welcome-petals" aria-hidden="true">
+      <span class="petal p1">🥗</span>
+      <span class="petal p2">🍕</span>
+      <span class="petal p3">🌿</span>
+      <span class="petal p4">✨</span>
+      <span class="petal p5">🥔</span>
+    </div>
+    <div class="welcome-inner">
+      <div class="vol-badge">Colección Mesa Inclusiva · Vol. 2</div>
+      <h1 class="welcome-title">Kit Mesa Salada<br><em>Inclusiva</em></h1>
+      <p class="welcome-sub">Herramientas para planificar mesas saladas donde<br><strong>todos los chicos</strong> puedan comer sin preocupaciones.</p>
+      <div class="divider-terra"></div>
+      <blockquote class="welcome-quote">
+        "Porque una celebración inclusiva<br>no termina en la torta."
+      </blockquote>
+      <button class="btn-primary large" onclick="showScreen('menu')">
+        🥗 Empezar a planificar mi mesa salada
+      </button>
+      <p class="welcome-disclaimer">
+        Material informativo y de inspiración culinaria. En caso de celiaquía, diabetes, alergias o condiciones de salud específicas, consultá con un profesional y verificá siempre los ingredientes aptos.
+      </p>
+      <div class="welcome-badges">
+        <span class="badge">🌾 Sin Gluten</span>
+        <span class="badge">🍽️ Catering Inclusivo</span>
+        <span class="badge">🎈 Fiestas Infantiles</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════╗ -->
+  <!-- ║   PANTALLA 1 · MENÚ      ║ -->
+  <!-- ╚══════════════════════════╝ -->
+  <section id="screen-menu" class="screen">
+    <header class="screen-header">
+      <div class="header-brand">Digital Carmelo · Vol. 2</div>
+      <h2>¿Con qué empezamos? 🍽️</h2>
+      <p>Elegí la herramienta que más te ayude hoy</p>
+    </header>
+    <div class="menu-grid">
+      <div class="tool-card" onclick="showScreen('calculadora')" role="button" tabindex="0">
+        <span class="tool-emoji">🔢</span>
+        <h3>Calculadora de Bocados</h3>
+        <p>Calculá cuánto preparar según edades e invitados</p>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </div>
+      <div class="tool-card" onclick="showScreen('selector')" role="button" tabindex="0">
+        <span class="tool-emoji">🍽️</span>
+        <h3>Selector de Menú Salado</h3>
+        <p>Recibí un menú personalizado según tu evento</p>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </div>
+      <div class="tool-card" onclick="showScreen('checklist')" role="button" tabindex="0">
+        <span class="tool-emoji">✅</span>
+        <h3>Checklist de Preparación Segura</h3>
+        <p>Verificá cada paso antes del evento</p>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </div>
+      <div class="tool-card" onclick="showScreen('combos')" role="button" tabindex="0">
+        <span class="tool-emoji">💼</span>
+        <h3>Generador de Combos</h3>
+        <p>Armá tu propuesta de catering lista para enviar</p>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </div>
+      <div class="tool-card" onclick="showScreen('etiquetas')" role="button" tabindex="0">
+        <span class="tool-emoji">🏷️</span>
+        <h3>Etiquetas Rápidas</h3>
+        <p>Etiquetas de alérgenos listas para copiar</p>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </div>
+      <div class="tool-card bonus-card" onclick="showScreen('disenador')" role="button" tabindex="0">
+        <div class="bonus-left">
+          <span class="tool-emoji">🎨</span>
+          <div>
+            <h3>✨ Diseñador de Etiquetas Personalizadas</h3>
+            <p>Creá etiquetas con tu nombre, tu número y el del cumpleañero — descargalas listas para imprimir</p>
+          </div>
+        </div>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+    <div class="menu-footer-link">
+      <button class="btn-text" onclick="showScreen('final')">Ver pantalla de cierre →</button>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║   PANTALLA 2 · CALCULADORA   ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <section id="screen-calculadora" class="screen">
+    <header class="screen-header">
+      <button class="btn-back" onclick="showScreen('menu')">← Volver</button>
+      <h2>🔢 Calculadora de Bocados Salados</h2>
+      <p>Ingresá la cantidad de invitados por edad y te calculamos todo</p>
+    </header>
+    <div class="form-wrap">
+      <div class="age-grid">
+        <div class="age-group">
+          <label class="age-label">👶 2 a 5 años</label>
+          <input type="number" id="n25" class="num-input small" min="0" max="200" placeholder="0" inputmode="numeric" />
+        </div>
+        <div class="age-group">
+          <label class="age-label">🧒 6 a 9 años</label>
+          <input type="number" id="n69" class="num-input small" min="0" max="200" placeholder="0" inputmode="numeric" />
+        </div>
+        <div class="age-group">
+          <label class="age-label">👦 10 a 12 años</label>
+          <input type="number" id="n1012" class="num-input small" min="0" max="200" placeholder="0" inputmode="numeric" />
+        </div>
+        <div class="age-group">
+          <label class="age-label">🧑 Adultos</label>
+          <input type="number" id="nadultos" class="num-input small" min="0" max="200" placeholder="0" inputmode="numeric" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">¿Qué querés calcular?</label>
+        <div class="option-grid cols-1">
+          <button class="option-btn wide" data-group="calc-tipo" data-value="basico">🥉 Menú básico (3 preparaciones)</button>
+          <button class="option-btn wide" data-group="calc-tipo" data-value="completo">🥈 Menú completo (5 preparaciones)</button>
+          <button class="option-btn wide" data-group="calc-tipo" data-value="premium">🥇 Menú premium (7 preparaciones)</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="calcularBocados()">🔢 Calcular cantidades</button>
+
+      <div id="calc-result" class="result-card hidden" aria-live="polite">
+        <h3 class="result-title-card">📋 Tu estimación para <span id="calc-total"></span> personas</h3>
+        <div class="total-bocados-badge" id="total-bocados-badge"></div>
+        <div id="calc-items" class="lista-items"></div>
+        <p class="nota-result">⚠️ Estimación orientativa. Siempre preparar un 15% extra para imprevistos. Los bocados chicos se consumen más rápido de lo esperado.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║   PANTALLA 3 · SELECTOR MENÚ ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <section id="screen-selector" class="screen">
+    <header class="screen-header">
+      <button class="btn-back" onclick="showScreen('menu')">← Volver</button>
+      <h2>🍽️ Selector de Menú Salado</h2>
+      <p>Contanos tu evento y te sugerimos el menú ideal</p>
+    </header>
+    <div class="form-wrap">
+
+      <div class="form-group">
+        <label class="form-label">¿Qué nivel de menú buscás?</label>
+        <div class="option-grid cols-1">
+          <button class="option-btn wide" data-group="nivel" data-value="economico">⚡ Económico — rápido y rendidor</button>
+          <button class="option-btn wide" data-group="nivel" data-value="completo">🌿 Completo — variado y equilibrado</button>
+          <button class="option-btn wide" data-group="nivel" data-value="premium">✨ Premium — presentación profesional</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">¿Hay niños menores de 5 años?</label>
+        <div class="option-grid cols-2">
+          <button class="option-btn" data-group="bebes" data-value="si">👶 Sí</button>
+          <button class="option-btn" data-group="bebes" data-value="no">🙅 No</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">¿Preferís todo horneado?</label>
+        <div class="option-grid cols-2">
+          <button class="option-btn" data-group="horneado" data-value="si">🔥 Sí, solo horneado</button>
+          <button class="option-btn" data-group="horneado" data-value="no">🍽️ Me da igual</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">¿Incluís dips en la mesa?</label>
+        <div class="option-grid cols-2">
+          <button class="option-btn" data-group="dips" data-value="si">✅ Sí, con dips</button>
+          <button class="option-btn" data-group="dips" data-value="no">🙅 Sin dips</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">¿Es para tu familia o para vender?</label>
+        <div class="option-grid cols-2">
+          <button class="option-btn" data-group="para" data-value="familia">🏠 Para mi familia</button>
+          <button class="option-btn" data-group="para" data-value="vender">💼 Para vender / catering</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="generarMenu()">🍽️ Ver mi menú sugerido</button>
+
+      <div id="menu-result" class="result-card hidden" aria-live="polite">
+        <h3 class="result-title-card">Tu menú salado sugerido 🥗</h3>
+        <p class="result-desc-card" id="menu-desc"></p>
+        <div id="menu-items" class="lista-items"></div>
+        <div id="menu-tip" class="tip-box"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║   PANTALLA 4 · CHECKLIST     ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <section id="screen-checklist" class="screen">
+    <header class="screen-header">
+      <button class="btn-back" onclick="showScreen('menu')">← Volver</button>
+      <h2>✅ Checklist de Preparación Segura</h2>
+      <p>Marcá cada paso antes de salir al evento</p>
+    </header>
+    <div class="checklist-wrap">
+      <div class="progress-block">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progressbar-el">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-label" id="progressLabel">Llevás 0 de 20 pasos completados</span>
+      </div>
+
+      <p class="checklist-section-title">🛒 Ingredientes y compras</p>
+      <div class="check-list">
+        <div class="check-item" onclick="toggleCheck(this,0)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-0">○</span>
+          <span class="check-text">Revisé la certificación sin gluten de cada ingrediente</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,1)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-1">○</span>
+          <span class="check-text">Verifiqué que no haya trazas de gluten en los envases</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,2)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-2">○</span>
+          <span class="check-text">Confirmé alérgenos con la familia del cumpleañero</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,3)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-3">○</span>
+          <span class="check-text">Compré todos los ingredientes con anticipación</span>
+        </div>
+      </div>
+
+      <p class="checklist-section-title">🍳 Preparación y cocina</p>
+      <div class="check-list">
+        <div class="check-item" onclick="toggleCheck(this,4)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-4">○</span>
+          <span class="check-text">Usé utensilios exclusivos para preparaciones sin gluten</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,5)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-5">○</span>
+          <span class="check-text">Limpié superficies antes de empezar cada preparación</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,6)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-6">○</span>
+          <span class="check-text">Separé físicamente preparaciones sin gluten de las que no</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,7)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-7">○</span>
+          <span class="check-text">Guardé cada preparación en recipiente cerrado y etiquetado</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,8)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-8">○</span>
+          <span class="check-text">Las preparaciones frías se guardaron en heladera</span>
+        </div>
+      </div>
+
+      <p class="checklist-section-title">🏷️ Etiquetas y presentación</p>
+      <div class="check-list">
+        <div class="check-item" onclick="toggleCheck(this,9)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-9">○</span>
+          <span class="check-text">Preparé etiquetas con nombre y alérgenos de cada bocado</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,10)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-10">○</span>
+          <span class="check-text">Tengo pinzas separadas para cada bandeja sin gluten</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,11)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-11">○</span>
+          <span class="check-text">Las bandejas sin gluten están diferenciadas visualmente</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,12)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-12">○</span>
+          <span class="check-text">Los dips están identificados con sus ingredientes</span>
+        </div>
+      </div>
+
+      <p class="checklist-section-title">📦 Transporte y evento</p>
+      <div class="check-list">
+        <div class="check-item" onclick="toggleCheck(this,13)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-13">○</span>
+          <span class="check-text">Cada preparación viaja en recipiente cerrado y separado</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,14)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-14">○</span>
+          <span class="check-text">Las preparaciones frías van en conservadora con hielo</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,15)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-15">○</span>
+          <span class="check-text">Tengo todos los materiales de presentación en la caja</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,16)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-16">○</span>
+          <span class="check-text">Armé la mesa con sección exclusiva sin gluten señalizada</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,17)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-17">○</span>
+          <span class="check-text">Informé a los padres dónde están las opciones aptas</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,18)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-18">○</span>
+          <span class="check-text">Hice foto de la mesa antes de que empiece el evento</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,19)" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box" id="chk-19">○</span>
+          <span class="check-text">Tengo utensilios limpios para reponer durante el evento</span>
+        </div>
+      </div>
+
+      <div class="success-banner hidden" id="checklistDone" aria-live="polite">
+        🎉 ¡Todo listo! Tu mesa salada inclusiva está preparada con responsabilidad y cuidado.
+      </div>
+      <button class="btn-secondary" onclick="resetChecklist()" style="margin-top:16px">Reiniciar checklist</button>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║   PANTALLA 5 · COMBOS        ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <section id="screen-combos" class="screen">
+    <header class="screen-header">
+      <button class="btn-back" onclick="showScreen('menu')">← Volver</button>
+      <h2>💼 Generador de Combos para Vender</h2>
+      <p>Armá tu propuesta de catering lista para enviar por WhatsApp</p>
+    </header>
+    <div class="form-wrap">
+
+      <div class="form-group">
+        <label class="form-label">¿Cuántos invitados tiene el evento?</label>
+        <div class="option-grid cols-2">
+          <button class="option-btn" data-group="combo-cantidad" data-value="15">Hasta 15 personas</button>
+          <button class="option-btn" data-group="combo-cantidad" data-value="25">15 a 25 personas</button>
+          <button class="option-btn" data-group="combo-cantidad" data-value="40">25 a 40 personas</button>
+          <button class="option-btn" data-group="combo-cantidad" data-value="40+">Más de 40 personas</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">¿Qué combo querés ofrecer?</label>
+        <div class="option-grid cols-1">
+          <button class="option-btn wide" data-group="combo-nivel" data-value="mini">🥉 Combo Mini — 3 variedades + 1 dip</button>
+          <button class="option-btn wide" data-group="combo-nivel" data-value="cumple">🥈 Combo Cumple — 5 variedades + 2 dips</button>
+          <button class="option-btn wide" data-group="combo-nivel" data-value="premium">🥇 Combo Premium — 7 variedades + 3 dips + mesa armada</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">¿Quién es tu clienta?</label>
+        <div class="option-grid cols-2">
+          <button class="option-btn" data-group="combo-cliente" data-value="familia">👨‍👩‍👧 Familia particular</button>
+          <button class="option-btn" data-group="combo-cliente" data-value="empresa">🏢 Empresa o institución</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="generarCombo()">💼 Generar mi propuesta</button>
+
+      <div id="combo-result" class="result-card hidden" aria-live="polite">
+        <h3 class="result-title-card" id="combo-titulo"></h3>
+        <div id="combo-items" class="lista-items"></div>
+        <div class="whatsapp-box">
+          <p class="whatsapp-title">📱 Texto listo para copiar y enviar por WhatsApp:</p>
+          <div class="whatsapp-text" id="combo-whatsapp"></div>
+          <button class="btn-copy" onclick="copyCombo(this)">Copiar texto</button>
+        </div>
+        <p class="nota-result">💡 Personalizá el texto con el nombre de la clienta y el precio antes de enviarlo.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║   PANTALLA 6 · ETIQUETAS     ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <section id="screen-etiquetas" class="screen">
+    <header class="screen-header">
+      <button class="btn-back" onclick="showScreen('menu')">← Volver</button>
+      <h2>🏷️ Etiquetas Rápidas</h2>
+      <p>Etiquetas de alérgenos listas para copiar y usar</p>
+    </header>
+    <div class="etiquetas-wrap">
+      <div class="etiqueta-card eta-green">
+        <span class="eta-icon">🌾</span>
+        <strong class="eta-name">SIN GLUTEN</strong>
+        <span class="eta-sub">Sin TACC certificado</span>
+        <button class="btn-copy" onclick="copyLabel(this,'SIN GLUTEN\nSin TACC certificado')">Copiar texto</button>
+      </div>
+      <div class="etiqueta-card eta-terra">
+        <span class="eta-icon">✅</span>
+        <strong class="eta-name">OPCIÓN APTA</strong>
+        <span class="eta-sub">Apta para celíacos</span>
+        <button class="btn-copy" onclick="copyLabel(this,'OPCIÓN APTA\nApta para celíacos')">Copiar texto</button>
+      </div>
+      <div class="etiqueta-card eta-sky">
+        <span class="eta-icon">🥛</span>
+        <strong class="eta-name">CONTIENE LÁCTEOS</strong>
+        <span class="eta-sub">No apto intolerantes</span>
+        <button class="btn-copy" onclick="copyLabel(this,'CONTIENE LÁCTEOS\nNo apto para intolerantes a la lactosa')">Copiar texto</button>
+      </div>
+      <div class="etiqueta-card eta-gold">
+        <span class="eta-icon">🥚</span>
+        <strong class="eta-name">CONTIENE HUEVO</strong>
+        <span class="eta-sub">Consultar si hay alergia</span>
+        <button class="btn-copy" onclick="copyLabel(this,'CONTIENE HUEVO\nConsultar si hay alergia')">Copiar texto</button>
+      </div>
+      <div class="etiqueta-card eta-sage">
+        <span class="eta-icon">🫘</span>
+        <strong class="eta-name">CONTIENE SÉSAMO</strong>
+        <span class="eta-sub">Presente en hummus y crackers</span>
+        <button class="btn-copy" onclick="copyLabel(this,'CONTIENE SÉSAMO\nPresente en hummus y crackers')">Copiar texto</button>
+      </div>
+      <div class="etiqueta-card eta-rose">
+        <span class="eta-icon">🐟</span>
+        <strong class="eta-name">CONTIENE PESCADO</strong>
+        <span class="eta-sub">Consultar si hay alergia</span>
+        <button class="btn-copy" onclick="copyLabel(this,'CONTIENE PESCADO\nConsultar si hay alergia')">Copiar texto</button>
+      </div>
+      <div class="etiqueta-card eta-green">
+        <span class="eta-icon">🥗</span>
+        <strong class="eta-name">MESA SALADA INCLUSIVA</strong>
+        <span class="eta-sub">Todos pueden comer</span>
+        <button class="btn-copy" onclick="copyLabel(this,'MESA SALADA INCLUSIVA\nTodos pueden comer')">Copiar texto</button>
+      </div>
+      <div class="etiqueta-card eta-cream">
+        <span class="eta-icon">💬</span>
+        <strong class="eta-name">CONSULTAR INGREDIENTES</strong>
+        <span class="eta-sub">Antes de consumir</span>
+        <button class="btn-copy" onclick="copyLabel(this,'CONSULTAR INGREDIENTES\nAntes de consumir')">Copiar texto</button>
+      </div>
+    </div>
+    <div style="padding: 0 24px 24px; text-align:center">
+      <p style="font-size:13px; color:var(--ink-soft); margin-bottom:12px">¿Querés etiquetas personalizadas con tu nombre?</p>
+      <button class="btn-secondary" onclick="showScreen('disenador')">🎨 Ir al Diseñador de Etiquetas</button>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════╗ -->
+  <!-- ║   PANTALLA 7 · DISEÑADOR         ║ -->
+  <!-- ╚══════════════════════════════════╝ -->
+  <section id="screen-disenador" class="screen">
+    <header class="screen-header">
+      <button class="btn-back" onclick="showScreen('menu')">← Volver</button>
+      <h2>🎨 Diseñador de Etiquetas</h2>
+      <p>Personalizá, descargá e imprimí tus etiquetas</p>
+    </header>
+    <div class="disenador-wrap">
+
+      <!-- Formulario -->
+      <div class="disenador-form">
+
+        <div class="form-group">
+          <label class="form-label" for="eta-negocio">Nombre de tu negocio o tu nombre</label>
+          <input type="text" id="eta-negocio" class="text-input" placeholder="Ej: Catering Inclusivo de Lu" maxlength="30" oninput="updatePreview()" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="eta-contacto">Teléfono o Instagram</label>
+          <input type="text" id="eta-contacto" class="text-input" placeholder="Ej: @lu.catering / 11-2345-6789" maxlength="30" oninput="updatePreview()" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="eta-cumple">Nombre del cumpleañero/a <span class="optional">(opcional)</span></label>
+          <input type="text" id="eta-cumple" class="text-input" placeholder="Ej: ¡Feliz cumple Sofía!" maxlength="25" oninput="updatePreview()" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Texto principal de la etiqueta</label>
+          <div class="option-grid cols-1">
+            <button class="option-btn wide eta-text-btn selected" data-group="eta-texto" data-value="SIN GLUTEN" onclick="selectEtaTexto(this)">🌾 SIN GLUTEN</button>
+            <button class="option-btn wide eta-text-btn" data-group="eta-texto" data-value="OPCIÓN APTA" onclick="selectEtaTexto(this)">✅ OPCIÓN APTA</button>
+            <button class="option-btn wide eta-text-btn" data-group="eta-texto" data-value="MESA SALADA INCLUSIVA" onclick="selectEtaTexto(this)">🥗 MESA SALADA INCLUSIVA</button>
+            <button class="option-btn wide eta-text-btn" data-group="eta-texto" data-value="CONTIENE LÁCTEOS" onclick="selectEtaTexto(this)">🥛 CONTIENE LÁCTEOS</button>
+            <button class="option-btn wide eta-text-btn" data-group="eta-texto" data-value="CONTIENE HUEVO" onclick="selectEtaTexto(this)">🥚 CONTIENE HUEVO</button>
+            <button class="option-btn wide eta-text-btn" data-group="eta-texto" data-value="HECHO CON AMOR" onclick="selectEtaTexto(this)">💝 HECHO CON AMOR</button>
+          </div>
+          <div style="margin-top:10px">
+            <label class="form-label" style="font-size:12px; margin-bottom:4px">O escribí tu propio texto:</label>
+            <input type="text" id="eta-custom" class="text-input" placeholder="Texto personalizado..." maxlength="22" oninput="updatePreviewCustom()" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Color de la etiqueta</label>
+          <div class="color-grid">
+            <button class="color-btn active" data-color="forest" style="background:#1C3D2A" onclick="selectColor(this)" title="Verde bosque"></button>
+            <button class="color-btn" data-color="terra" style="background:#C4714A" onclick="selectColor(this)" title="Terracota"></button>
+            <button class="color-btn" data-color="honey" style="background:#C9A84C" onclick="selectColor(this)" title="Miel dorada"></button>
+            <button class="color-btn" data-color="sage" style="background:#5A8A6A" onclick="selectColor(this)" title="Salvia"></button>
+            <button class="color-btn" data-color="cream" style="background:#E8D5B0" onclick="selectColor(this)" title="Crema"></button>
+            <button class="color-btn" data-color="rose" style="background:#C97C84" onclick="selectColor(this)" title="Rosa suave"></button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Preview en vivo -->
+      <div class="preview-section">
+        <p class="preview-label">Vista previa de tu etiqueta:</p>
+        <canvas id="previewCanvas" width="280" height="160" class="preview-canvas"></canvas>
+      </div>
+
+      <!-- Botón generar A4 -->
+      <button class="btn-primary full-width" onclick="generarA4()">
+        📄 Generar hoja A4 con 12 etiquetas
+      </button>
+
+      <!-- Zona A4 -->
+      <div id="a4-section" class="a4-section hidden">
+        <p class="preview-label">Tu hoja A4 lista para imprimir o guardar:</p>
+        <div class="a4-scroll-wrap">
+          <canvas id="a4Canvas" class="a4-canvas"></canvas>
+        </div>
+        <div class="print-btns">
+          <button class="btn-primary" onclick="downloadPNG()">📥 Guardar imagen PNG</button>
+          <button class="btn-secondary" onclick="printA4()">🖨️ Imprimir ahora</button>
+        </div>
+        <p class="nota-result">💡 Desde el celular: guardá la imagen PNG y mandala por WhatsApp al kiosco para imprimir en papel adhesivo A4.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════╗ -->
+  <!-- ║   PANTALLA 8 · FINAL     ║ -->
+  <!-- ╚══════════════════════════╝ -->
+  <section id="screen-final" class="screen">
+    <div class="final-inner">
+      <span class="final-icon" aria-hidden="true">🥗</span>
+      <h2 class="final-title">Una celebración inclusiva<br>también se construye<br>desde lo salado</h2>
+      <div class="divider-terra light"></div>
+      <p class="final-body">
+        Cada bocado bien pensado puede hacer que un chico<br>
+        se siente a la mesa con más confianza,<br>
+        alegría y <strong>pertenencia.</strong>
+      </p>
+      <div class="final-btns">
+        <button class="btn-primary terra" onclick="showScreen('welcome')">🏠 Volver al inicio</button>
+        <button class="btn-outline-light" onclick="showScreen('checklist')">✅ Ver checklist</button>
+      </div>
+      <div class="vol-next">
+        <p>🔜 Próximamente:</p>
+        <strong>Kit Mesa de Bebidas Inclusiva · Vol. 3</strong>
+      </div>
+      <div class="brand-sig">
+        <span>🔥</span>
+        <span>Digital Carmelo · Potenciador de emprendedoras</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="app-footer" id="appFooter">
+    <p>Material informativo y de inspiración culinaria. No reemplaza indicaciones médicas o nutricionales. En caso de celiaquía, diabetes, alergias o condiciones específicas, consultá con un profesional y verificá los ingredientes aptos.</p>
+    <p>© 2026 Digital Carmelo · Kit Mesa Salada Inclusiva Vol. 2</p>
+  </footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
